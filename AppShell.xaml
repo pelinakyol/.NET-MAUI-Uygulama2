@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:pages="clr-namespace:MobilUygulama.Pages"
+       x:Class="MobilUygulama.AppShell"
+       FlyoutBackgroundColor="#5E72E4">
+
+    <!-- Hamburger Menü -->
+    <FlyoutItem Title="Ana Sayfa" Icon="home_icon.png">
+        <ShellContent Route="AnaSayfa"
+                      ContentTemplate="{DataTemplate pages:AnaSayfa}"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Kredi Hesaplama" Icon="calculator_icon.png">
+        <ShellContent Route="KrediHesaplama"
+                      ContentTemplate="{DataTemplate pages:KrediHesaplamaSayfasi}"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Vücut Kitle İndeksi" Icon="health_icon.png">
+        <ShellContent Route="VkiHesaplama"
+                      ContentTemplate="{DataTemplate pages:VkiHesaplamaSayfasi}"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Renk Seçici" Icon="palette_icon.png">
+        <ShellContent Route="RenkSecimi"
+                      ContentTemplate="{DataTemplate pages:RenkSecimiSayfasi}"/>
+    </FlyoutItem>
+
+    <!-- Menü Stil -->
+    <Shell.FlyoutHeaderTemplate>
+        <DataTemplate>
+            <Grid BackgroundColor="#5E72E4" HeightRequest="150" Padding="20">
+                <Label Text="MENÜ"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       VerticalOptions="Center"/>
+            </Grid>
+        </DataTemplate>
+    </Shell.FlyoutHeaderTemplate>
+
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid ColumnDefinitions="50,*" Padding="15,10">
+                <Image Source="{Binding Icon}"
+                       Grid.Column="0"
+                       WidthRequest="24"
+                       HeightRequest="24"
+                       VerticalOptions="Center"/>
+                <Label Text="{Binding Title}"
+                       Grid.Column="1"
+                       FontSize="16"
+                       TextColor="White"
+                       VerticalOptions="Center"
+                       Margin="10,0,0,0"/>
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+</Shell>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MobilUygulama.Pages.RenkSecimiSayfasi"
+             Title="Renk Seçici"
+             BackgroundColor="#F5F7FA">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Label Text="Renk Seçici"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#2C3E50"
+                   Margin="0,0,0,20"/>
+
+            
+            <Frame Padding="15" CornerRadius="12" BackgroundColor="White" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Kırmızı (Red):" FontSize="16" FontAttributes="Bold" TextColor="#E74C3C"/>
+                    <Slider x:Name="SliderKirmizi"
+                            Minimum="0"
+                            Maximum="255"
+                            Value="128"
+                            MinimumTrackColor="#E74C3C"
+                            MaximumTrackColor="#FADBD8"
+                            ThumbColor="#E74C3C"
+                            ValueChanged="RenkDegisti"/>
+                    <Label x:Name="LabelKirmiziDeger" 
+                           Text="128"
+                           HorizontalOptions="Center"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#000000"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            
+            <Frame Padding="15" CornerRadius="12" BackgroundColor="White" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Yeşil (Green):" FontSize="16" FontAttributes="Bold" TextColor="#2ECC71"/>
+                    <Slider x:Name="SliderYesil"
+                            Minimum="0"
+                            Maximum="255"
+                            Value="128"
+                            MinimumTrackColor="#2ECC71"
+                            MaximumTrackColor="#D5F4E6"
+                            ThumbColor="#2ECC71"
+                            ValueChanged="RenkDegisti"/>
+                    <Label x:Name="LabelYesilDeger" 
+                           Text="128"
+                           HorizontalOptions="Center"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#000000"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            
+            <Frame Padding="15" CornerRadius="12" BackgroundColor="White" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Mavi (Blue):" FontSize="16" FontAttributes="Bold" TextColor="#3498DB"/>
+                    <Slider x:Name="SliderMavi"
+                            Minimum="0"
+                            Maximum="255"
+                            Value="128"
+                            MinimumTrackColor="#3498DB"
+                            MaximumTrackColor="#D6EAF8"
+                            ThumbColor="#3498DB"
+                            ValueChanged="RenkDegisti"/>
+                    <Label x:Name="LabelMaviDeger" 
+                           Text="128"
+                           HorizontalOptions="Center"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#000000"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            
+            <Frame x:Name="FrameRenkOnizleme"
+                   HeightRequest="150"
+                   CornerRadius="15"
+                   Padding="0"
+                   Margin="0,20,0,0"
+                   HasShadow="True"
+                   BorderColor="#BDC3C7">
+                <Label x:Name="LabelRenkKodu"
+                       Text="#808080"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+            </Frame>
+
+            
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,20,0,0">
+                <Button Text="Kopyala"
+                        Clicked="KopyalaButton_Clicked"
+                        BackgroundColor="#5E72E4"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="50"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        Grid.Column="0"/>
+                <Button Text="Rastgele Renk"
+                        Clicked="RastgeleButton_Clicked"
+                        BackgroundColor="#9B59B6"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="50"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        Grid.Column="1"/>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

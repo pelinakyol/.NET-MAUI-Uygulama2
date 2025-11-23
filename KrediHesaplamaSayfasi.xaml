@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MobilUygulama.Pages.KrediHesaplamaSayfasi"
+             Title="Kredi Hesaplama"
+             BackgroundColor="#F5F7FA">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Kredi Hesaplama"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#2C3E50"
+                   Margin="0,0,0,20"/>
+
+            
+            <Frame Padding="15" CornerRadius="12" BackgroundColor="#FFF3E0" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="30,*" ColumnSpacing="10">
+                        <Label Text="💳" FontSize="24" Grid.Column="0" VerticalOptions="Center"/>
+                        <Label Text="Kredi Türü:" 
+                               FontSize="18" 
+                               FontAttributes="Bold" 
+                               TextColor="#000000"
+                               Grid.Column="1"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                    <Picker x:Name="PickerKrediTuru" 
+                            Title="Kredi türünü seçiniz"
+                            BackgroundColor="White"
+                            TextColor="#000000"
+                            TitleColor="#000000"
+                            FontSize="16"
+                            FontAttributes="Bold">
+                        <Picker.Items>
+                            <x:String>İhtiyaç Kredisi</x:String>
+                            <x:String>Konut Kredisi</x:String>
+                            <x:String>Taşıt Kredisi</x:String>
+                            <x:String>Ticari Kredi</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </VerticalStackLayout>
+            </Frame>
+
+            
+            <Frame Padding="15" CornerRadius="12" BackgroundColor="#E8F5E9" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="30,*" ColumnSpacing="10">
+                        <Label Text="💰" FontSize="24" Grid.Column="0" VerticalOptions="Center"/>
+                        <Label Text="Kredi Tutarı (TL):" 
+                               FontSize="18" 
+                               FontAttributes="Bold" 
+                               TextColor="#000000"
+                               Grid.Column="1"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                    <Entry x:Name="EntryKrediTutari" 
+                           Placeholder="Örn: 10000"
+                           Keyboard="Numeric"
+                           BackgroundColor="White"
+                           TextColor="#000000"
+                           PlaceholderColor="#666666"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           ReturnType="Done"/>
+                </VerticalStackLayout>
+            </Frame>
+
+           
+            <Frame Padding="15" CornerRadius="12" BackgroundColor="#E3F2FD" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="30,*" ColumnSpacing="10">
+                        <Label Text="📊" FontSize="24" Grid.Column="0" VerticalOptions="Center"/>
+                        <Label Text="Faiz Oranı (%):" 
+                               FontSize="18" 
+                               FontAttributes="Bold" 
+                               TextColor="#000000"
+                               Grid.Column="1"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                    <Entry x:Name="EntryFaizOrani" 
+                           Placeholder="Örn: 1.39"
+                           Keyboard="Numeric"
+                           BackgroundColor="White"
+                           TextColor="#000000"
+                           PlaceholderColor="#666666"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           ReturnType="Done"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            
+            <Frame Padding="15" CornerRadius="12" BackgroundColor="#F3E5F5" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="30,*" ColumnSpacing="10">
+                        <Label Text="📅" FontSize="24" Grid.Column="0" VerticalOptions="Center"/>
+                        <Label Text="Vade (Ay):" 
+                               FontSize="18" 
+                               FontAttributes="Bold" 
+                               TextColor="#000000"
+                               Grid.Column="1"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                    <Slider x:Name="SliderVade"
+                            Minimum="1"
+                            Maximum="120"
+                            Value="36"
+                            MinimumTrackColor="#9C27B0"
+                            MaximumTrackColor="#E1BEE7"
+                            ThumbColor="#9C27B0"
+                            ValueChanged="SliderVade_ValueChanged"/>
+                    <Label x:Name="LabelVadeDegeri" 
+                           Text="Seçilen Vade: 36 Ay"
+                           HorizontalOptions="Center"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#000000"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            
+            <Button Text="Hesapla"
+                    Clicked="HesaplaButton_Clicked"
+                    BackgroundColor="#5E72E4"
+                    TextColor="White"
+                    CornerRadius="12"
+                    Margin="0,20,0,0"
+                    HeightRequest="55"
+                    FontSize="20"
+                    FontAttributes="Bold"/>
+
+            
+            <Frame x:Name="FrameSonuc"
+                   IsVisible="False"
+                   Padding="20"
+                   CornerRadius="15"
+                   BackgroundColor="White"
+                   BorderColor="#5E72E4"
+                   Margin="0,20,0,0"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Hesaplama Sonuçları"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           TextColor="#2C3E50"/>
+                    <BoxView HeightRequest="2" Color="#E1E8ED" Margin="0,5,0,5"/>
+                    <Label x:Name="LabelBrutFaiz" 
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#000000"/>
+                    <Label x:Name="LabelTaksit" 
+                           FontSize="20" 
+                           FontAttributes="Bold"
+                           TextColor="#E74C3C"/>
+                    <Label x:Name="LabelToplam" 
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#000000"/>
+                    <Label x:Name="LabelTutar" 
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#000000"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

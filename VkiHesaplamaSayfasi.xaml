@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MobilUygulama.Pages.VkiHesaplamaSayfasi"
+             Title="Vücut Kitle İndeksi"
+             BackgroundColor="#F0F4F8">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="25">
+
+            <Label Text="Vki=kg/(boy*boy)"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#FF6B35"
+                   Margin="0,10,0,30"/>
+
+            
+            <Frame Padding="20" CornerRadius="10" BackgroundColor="White" HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Kilonuz (KG) :" 
+                           FontSize="16" 
+                           FontAttributes="Bold"
+                           TextColor="#2C3E50"/>
+                    <Slider x:Name="SliderKilo"
+                            Minimum="30"
+                            Maximum="200"
+                            Value="70"
+                            MinimumTrackColor="#FFA726"
+                            MaximumTrackColor="#FFE0B2"
+                            ThumbColor="#FFA726"
+                            ValueChanged="SliderKilo_ValueChanged"/>
+                    <Label x:Name="LabelKiloDegeri" 
+                           Text="70"
+                           HorizontalOptions="Start"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#FF6B35"/>
+                </VerticalStackLayout>
+            </Frame>
+
+           
+            <Frame Padding="20" CornerRadius="10" BackgroundColor="White" HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Boyunuz (cm) :" 
+                           FontSize="16" 
+                           FontAttributes="Bold"
+                           TextColor="#2C3E50"/>
+                    <Slider x:Name="SliderBoy"
+                            Minimum="100"
+                            Maximum="220"
+                            Value="170"
+                            MinimumTrackColor="#FFA726"
+                            MaximumTrackColor="#FFE0B2"
+                            ThumbColor="#FFA726"
+                            ValueChanged="SliderBoy_ValueChanged"/>
+                    <Label x:Name="LabelBoyDegeri" 
+                           Text="170"
+                           HorizontalOptions="Start"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#FF6B35"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Sonuç -->
+            <Frame Padding="25" 
+                   CornerRadius="15" 
+                   BackgroundColor="White"
+                   BorderColor="#FF6B35"
+                   HasShadow="True"
+                   Margin="0,20,0,0">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Vki:"
+                           FontSize="18"
+                           TextColor="#7F8C8D"
+                           HorizontalOptions="Center"/>
+                    <Label x:Name="LabelVkiDegeri"
+                           Text="24.22"
+                           FontSize="48"
+                           FontAttributes="Bold"
+                           TextColor="#2C3E50"
+                           HorizontalOptions="Center"/>
+                    <Label x:Name="LabelVkiKategori"
+                           Text="Normal"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

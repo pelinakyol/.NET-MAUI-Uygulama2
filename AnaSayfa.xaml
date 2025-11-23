@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MobilUygulama.Pages.AnaSayfa"
+             Title="Ana Sayfa"
+             BackgroundColor="#FFE6F0">
+
+    <Shell.TitleView>
+        <Grid ColumnDefinitions="Auto,*" Padding="10,0">
+            <ImageButton Source="menu_icon.png"
+                         Grid.Column="0"
+                         WidthRequest="30"
+                         HeightRequest="30"
+                         BackgroundColor="Transparent"
+                         Clicked="OnMenuClicked"/>
+            <Label Text="Ana Sayfa"
+                   Grid.Column="1"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   VerticalOptions="Center"
+                   Margin="10,0,0,0"/>
+        </Grid>
+    </Shell.TitleView>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="Center">
+
+           
+            <Frame CornerRadius="100" 
+                   WidthRequest="160" 
+                   HeightRequest="160" 
+                   Padding="0"
+                   HasShadow="True"
+                   BorderColor="#E91E63"
+                   HorizontalOptions="Center">
+                <Image Source="profil.png" 
+                       Aspect="AspectFill"/>
+            </Frame>
+
+           
+            <Label Text="Pelin AKYOL"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#2C3E50"/>
+
+           
+            <Label Text="21010310055"
+                   FontSize="18"
+                   HorizontalOptions="Center"
+                   TextColor="#7F8C8D"
+                   Margin="0,-15,0,0"/>
+
+            
+            <Label Text=" BARTIN ÜNİVERSİTESİ-Bilgisayar Mühendisi"
+                   FontSize="16"
+                   FontAttributes="Italic"
+                   HorizontalOptions="Center"
+                   TextColor="#E91E63"
+                   Margin="0,-5,0,5"/>
+
+           
+            <Label Text="ÖDEV 2"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#E74C3C"
+                   Margin="0,10,0,20"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
